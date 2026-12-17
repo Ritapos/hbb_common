@@ -76,6 +76,7 @@ lazy_static::lazy_static! {
     pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
         ("approve-mode".to_owned(), "click".to_owned()),
         (keys::OPTION_ALLOW_WEBSOCKET.to_owned(), "Y".to_owned()),
+        (keys::OPTION_RELAY_SERVER.to_owned(), format!("{RITADESK_HOST}:{RELAY_PORT}")),
     ]));
     pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref DEFAULT_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
