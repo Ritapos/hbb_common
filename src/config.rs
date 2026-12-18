@@ -75,6 +75,7 @@ lazy_static::lazy_static! {
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
     pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
         ("approve-mode".to_owned(), "click".to_owned()),
+        (keys::OPTION_ALLOW_WEBSOCKET.to_owned(), "Y".to_owned()),
         (keys::OPTION_RELAY_SERVER.to_owned(), format!("{RITADESK_HOST}:{RELAY_PORT}")),
     ]));
     pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
@@ -117,7 +118,7 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RITADESK_HOST: &str = "desk-p2p.ritapos.com";
+pub const RITADESK_HOST: &str = "desk.ritapos.com";
 pub const RENDEZVOUS_SERVERS: &[&str] = &[RITADESK_HOST];
 pub const RS_PUB_KEY: &str = "YwkGsQAYamZCmI4obCs6+jZNpV5lUEXhNvS7WfzoVuw=";
 
@@ -494,16 +495,13 @@ impl Config2 {
     fn migrate_ritadesk_endpoint(&mut self) -> bool {
         fn legacy(endpoint: &str, port: &str) -> bool {
             let host = endpoint.strip_suffix(port).unwrap_or(endpoint);
-            host.eq_ignore_ascii_case("desk.ritapos.com")
+            host.eq_ignore_ascii_case("desk-p2p.ritapos.com")
+                || host.eq_ignore_ascii_case("connect.ritapos.com")
                 || host.eq_ignore_ascii_case("ritadesk.ritapos.com")
         }
 
         let mut changed = false;
         let custom = "custom-rendezvous-server";
-        let uses_ritadesk = self.options.get(custom).map_or(true, |host| {
-            host.is_empty() || legacy(host, ":21116") || host == RITADESK_HOST
-                || host == &format!("{RITADESK_HOST}:{RENDEZVOUS_PORT}")
-        });
         if legacy(&self.rendezvous_server, ":21116") {
             self.rendezvous_server.clear();
             changed = true;
@@ -521,10 +519,6 @@ impl Config2 {
                 }).collect::<Vec<_>>().join(",");
                 changed = true;
             }
-        }
-        if uses_ritadesk && self.options.get(keys::OPTION_ALLOW_WEBSOCKET).is_some_and(|v| v == "Y") {
-            self.options.remove(keys::OPTION_ALLOW_WEBSOCKET);
-            changed = true;
         }
         changed
     }
