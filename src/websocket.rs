@@ -390,6 +390,7 @@ pub fn check_ws(endpoint: &str) -> String {
     let protocol = if is_domain {
         let api_server = Config::get_option("api-server");
         if endpoint_host.eq_ignore_ascii_case(crate::config::RITADESK_HOST)
+            || endpoint_host.eq_ignore_ascii_case("ritadesk.ritapos.com")
             || api_server.starts_with("https")
         {
             "wss"
@@ -422,6 +423,14 @@ mod tests {
         assert_eq!(check_ws("rustdesk.com:21115"), "ws://rustdesk.com/ws/id");
         assert_eq!(check_ws("rustdesk.com:21116"), "ws://rustdesk.com/ws/id");
         assert_eq!(check_ws("rustdesk.com:21117"), "ws://rustdesk.com/ws/relay");
+        assert_eq!(
+            check_ws("desk.ritapos.com:21116"),
+            "wss://desk.ritapos.com/ws/id"
+        );
+        assert_eq!(
+            check_ws("desk.ritapos.com:21117"),
+            "wss://desk.ritapos.com/ws/relay"
+        );
         assert_eq!(
             check_ws("ritadesk.ritapos.com:21116"),
             "wss://ritadesk.ritapos.com/ws/id"

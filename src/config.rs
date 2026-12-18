@@ -118,7 +118,7 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RITADESK_HOST: &str = "ritadesk.ritapos.com";
+pub const RITADESK_HOST: &str = "desk.ritapos.com";
 pub const RENDEZVOUS_SERVERS: &[&str] = &[RITADESK_HOST];
 pub const RS_PUB_KEY: &str = "YwkGsQAYamZCmI4obCs6+jZNpV5lUEXhNvS7WfzoVuw=";
 
