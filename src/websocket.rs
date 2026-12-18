@@ -389,7 +389,7 @@ pub fn check_ws(endpoint: &str) -> String {
     };
     let protocol = if is_domain {
         let api_server = Config::get_option("api-server");
-        if endpoint_host.eq_ignore_ascii_case(crate::config::RITADESK_HOST)
+        if endpoint_host.eq_ignore_ascii_case("desk.ritapos.com")
             || endpoint_host.eq_ignore_ascii_case("ritadesk.ritapos.com")
             || api_server.starts_with("https")
         {
